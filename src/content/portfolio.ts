@@ -37,3 +37,8 @@ export const experience = [
   { id: "priverGroup", company: "Priver Group" },
   { id: "gandreViaggi", company: "Gandre Viaggi" },
 ] as const;
+
+export const education = {
+  institution: "Universidad de Carabobo",
+  period: "2013–2023",
+} as const;

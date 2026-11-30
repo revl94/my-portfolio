@@ -70,6 +70,12 @@
       "contribution": "I built the library that connects the SDK to the user interface so the same integration could be reused across internal capture tools."
     }
   },
+  "Education": {
+    "title": "Education",
+    "degree": "Telecommunications Engineering",
+    "thesisLabel": "Thesis",
+    "thesisTitle": "Design and implementation of a computerized learning resource for the Signal Analysis and Linear Systems course, version 2."
+  },
   "Experience": {
     "compuData": {
       "role": "Software engineer",

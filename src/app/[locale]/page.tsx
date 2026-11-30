@@ -1,4 +1,5 @@
 import { setRequestLocale } from "next-intl/server";
+import { EducationSection } from "@/components/education-section";
 import { ExperienceSection } from "@/components/experience-section";
 import { FeaturedProjects } from "@/components/featured-projects";
 import { Hero } from "@/components/hero";
@@ -21,6 +22,7 @@ export default async function HomePage({ params }: LocalePageProps) {
       <Hero />
       <FeaturedProjects />
       <ExperienceSection />
+      <EducationSection />
     </>
   );
 }

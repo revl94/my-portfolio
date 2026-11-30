@@ -70,6 +70,12 @@
       "contribution": "Construí la librería que conecta el SDK con la interfaz y permite aprovechar la misma integración en herramientas internas de captura."
     }
   },
+  "Education": {
+    "title": "Formación",
+    "degree": "Ingeniería en Telecomunicaciones",
+    "thesisLabel": "Tesis",
+    "thesisTitle": "Diseño e implementación de un material educativo computarizado para la asignatura Análisis de Señales y Sistemas Lineales, versión 2."
+  },
   "Experience": {
     "compuData": {
       "role": "Ingeniero de software",
