@@ -1,0 +1,90 @@
+{
+  "Navigation": {
+    "portfolio": "Portfolio",
+    "label": "Main navigation",
+    "projects": "Projects",
+    "experience": "Experience",
+    "contact": "Contact",
+    "language": "Language",
+    "skipToContent": "Skip to content",
+    "darkMode": "Dark mode",
+    "toggleTheme": "Toggle theme"
+  },
+  "Profile": {
+    "role": "Full-stack software engineer",
+    "description": "I build web applications for complex business processes.",
+    "availability": "Open to freelance projects and international remote roles."
+  },
+  "Home": {
+    "viewProjects": "View projects",
+    "featuredProjects": "Featured projects",
+    "viewCase": "View case study",
+    "viewNamedCase": "View case study: {name}",
+    "experience": "Experience",
+    "letsTalk": "Let's talk",
+    "emailMe": "Email me",
+    "email": "Email",
+    "socialLinks": "Social links and email"
+  },
+  "Project": {
+    "backToProjects": "Back to projects",
+    "overview": "Overview",
+    "contribution": "My contribution",
+    "technologies": "Technologies",
+    "conceptPreview": "Concept preview"
+  },
+  "Resume": {
+    "title": "Résumé",
+    "download": "Download CV",
+    "description": "Résumé of {name}.",
+    "available": "View the PDF résumé of {name}.",
+    "unavailable": "The public résumé is not available yet. You can request a copy by email.",
+    "request": "Request CV",
+    "subject": "CV request"
+  },
+  "Errors": {
+    "notFound": "Page not found",
+    "backHome": "Back to home"
+  },
+  "Metadata": {
+    "siteName": "{name}'s portfolio",
+    "imageAlt": "Portfolio of {name}, full-stack software engineer, with a web architecture illustration."
+  },
+  "Projects": {
+    "certavote": {
+      "summary": "Election management and data validation.",
+      "imageAlt": "Conceptual illustration of a management dashboard with a data table.",
+      "overview": "A mail-in voting management platform that brings together registration, document generation, and election tracking.",
+      "contribution": "I led frontend development and contributed to backend integration. I worked on data validation, dynamic PDF generation, and audit reporting."
+    },
+    "nemoticket": {
+      "summary": "Ferry booking flow.",
+      "imageAlt": "Conceptual illustration of a ferry booking page with a ferry and a route finder.",
+      "overview": "A ferry booking platform in Italy. The work focused on making it easier to search and book trips across devices.",
+      "contribution": "I built responsive interfaces in Next.js from Figma designs and worked on the booking flow, performance on key pages, and the mobile experience."
+    },
+    "dafcapturepro": {
+      "summary": "Document scanning in the browser.",
+      "imageAlt": "Conceptual illustration of a document viewer with scanning controls.",
+      "overview": "A tool for capturing and viewing documents in the browser, with a reusable Angular library integrating the scanning SDK.",
+      "contribution": "I built the library that connects the SDK to the user interface so the same integration could be reused across internal capture tools."
+    }
+  },
+  "Experience": {
+    "compuData": {
+      "role": "Software engineer",
+      "period": "Started in 2021",
+      "description": "Built enterprise applications for managing information, documents, and workflows with Angular and Spring Boot."
+    },
+    "priverGroup": {
+      "role": "Software engineer",
+      "period": "2024–2025",
+      "description": "Built Next.js sites and coordinated web projects from planning through delivery."
+    },
+    "gandreViaggi": {
+      "role": "Frontend engineer",
+      "period": "2024–2025",
+      "description": "Built interfaces and improved the Nemoticket booking flow with Next.js."
+    }
+  }
+}

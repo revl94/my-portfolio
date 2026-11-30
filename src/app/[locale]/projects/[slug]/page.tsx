@@ -1,21 +1,20 @@
 import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
-import Link from "next/link";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
+import { requireLocale } from "@/i18n/locale";
 import { notFound } from "next/navigation";
 import { ProjectImage } from "@/components/project-image";
 import { profile, projects, sections } from "@/content/portfolio";
 import { getShareMetadata } from "@/lib/site-metadata";
 
 type ProjectPageProps = {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 };
-
-export const dynamicParams = false;
 
 export const generateStaticParams = () => projects.map(({ slug }) => ({ slug }));
 
-async function getProject(params: ProjectPageProps["params"]) {
-  const { slug } = await params;
+function getProject(slug: string) {
   const project = projects.find((entry) => entry.slug === slug);
 
   if (!project) notFound();
@@ -23,13 +22,18 @@ async function getProject(params: ProjectPageProps["params"]) {
 }
 
 export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
-  const project = await getProject(params);
+  const { locale: routeLocale, slug: routeSlug } = await params;
+  const locale = requireLocale(routeLocale);
+  const project = getProject(routeSlug);
+  const t = await getTranslations({ locale, namespace: "Projects" });
+  const summary = t(`${project.slug}.summary`);
   return {
     title: project.name,
-    description: project.summary,
-    ...getShareMetadata({
+    description: summary,
+    ...await getShareMetadata({
+      locale,
       title: `${project.name} | ${profile.name}`,
-      description: project.summary,
+      description: summary,
       path: `/projects/${project.slug}`,
       type: "article",
     }),
@@ -37,31 +41,37 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
 }
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
-  const project = await getProject(params);
+  const { locale: routeLocale, slug: routeSlug } = await params;
+  const locale = requireLocale(routeLocale);
+  setRequestLocale(locale);
+  const project = getProject(routeSlug);
+  const t = await getTranslations("Project");
+  const cases = await getTranslations("Projects");
+  const { slug } = project;
 
   return (
     <article className="mx-auto max-w-5xl py-8 sm:py-11">
       <Link href={`/#${sections.projects.id}`} className="inline-link">
-        <ArrowLeft size={18} aria-hidden="true" /> Volver a proyectos
+        <ArrowLeft size={18} aria-hidden="true" /> {t("backToProjects")}
       </Link>
       <header className="my-5 sm:my-7">
         <h1 className="editorial-heading text-[clamp(3.2rem,9vw,6rem)] wrap-break-word">{project.name}</h1>
-        <p className="mt-3 text-lg text-muted sm:text-xl">{project.summary}</p>
+        <p className="mt-3 text-lg text-muted sm:text-xl">{cases(`${slug}.summary`)}</p>
       </header>
-      <ProjectImage image={project.image} sizes="(min-width: 1120px) 1024px, 92vw" preload />
+      <ProjectImage image={{ src: project.image, alt: cases(`${slug}.imageAlt`) }} sizes="(min-width: 1120px) 1024px, 92vw" preload />
       <div className="mt-8 grid gap-7 border-t border-rule pt-7 md:grid-cols-[1fr_minmax(12rem,0.36fr)] md:gap-10">
         <div className="space-y-6">
           <section aria-labelledby="overview-title">
-            <h2 id="overview-title" className="editorial-heading text-4xl">Contexto</h2>
-            <p className="mt-2 text-base leading-relaxed text-muted">{project.overview}</p>
+            <h2 id="overview-title" className="editorial-heading text-4xl">{t("overview")}</h2>
+            <p className="mt-2 text-base leading-relaxed text-muted">{cases(`${slug}.overview`)}</p>
           </section>
           <section aria-labelledby="contribution-title">
-            <h2 id="contribution-title" className="editorial-heading text-4xl">Mi aporte</h2>
-            <p className="mt-2 text-base leading-relaxed text-muted">{project.contribution}</p>
+            <h2 id="contribution-title" className="editorial-heading text-4xl">{t("contribution")}</h2>
+            <p className="mt-2 text-base leading-relaxed text-muted">{cases(`${slug}.contribution`)}</p>
           </section>
         </div>
         <section aria-labelledby="technologies-title">
-          <h2 id="technologies-title" className="editorial-heading text-4xl">Tecnologías</h2>
+          <h2 id="technologies-title" className="editorial-heading text-4xl">{t("technologies")}</h2>
           <ul className="mt-3 flex flex-wrap gap-2">
             {project.technologies.map((technology) => (
               <li key={technology} className="rounded-sm border border-outline bg-surface px-2.5 py-1 text-sm font-semibold">

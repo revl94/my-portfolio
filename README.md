@@ -1,6 +1,6 @@
 # Ramón Vielma — Portfolio
 
-Personal portfolio built with Next.js App Router, TypeScript and Tailwind CSS. The home page and project case studies are generated at build time. The interface is in Spanish.
+Personal portfolio built with Next.js App Router, TypeScript and Tailwind CSS. The home page and project case studies are generated at build time. The interface is available in English and Spanish via next-intl. English is the default at `/`; Spanish is available at `/es`.
 
 ## Local development
 
@@ -15,7 +15,8 @@ Open [http://localhost:3000](http://localhost:3000). Run `npm run typecheck` and
 
 ## Content and theme
 
-- `src/content/portfolio.ts` contains the profile, section links, projects and experience.
+- `src/content/portfolio.ts` contains the shared profile, section IDs, project slugs and assets.
+- `src/messages/en.json` and `src/messages/es.json` contain localized copy. Keep the keys in sync. Locale routing and the default language are configured in `src/i18n/routing.ts`.
 - `src/components/` contains the shared site components and home page sections.
 - `src/app/globals.css` defines the light and dark design tokens used by Tailwind. The site initially follows the operating system preference. The theme button stores the visitor’s choice.
 - `public/images/` contains conceptual artwork from the approved design. Replace a project image and its description in the content file when a published case has real screenshots.
@@ -30,4 +31,4 @@ Import the repository into Vercel with the **Next.js** framework preset and Node
 
 ## Social previews
 
-Open Graph and X cards use the compact 1200 × 630 JPEG at `public/images/portfolio-share.jpg`. The `/social-preview` route renders the source PNG from the portfolio profile and the blueprint artwork. Export it as an optimized JPEG at the same dimensions whenever the design or profile changes. Vercel provides the site URL when system environment variables are enabled. Set `SITE_URL` to the full origin (for example, `https://www.example.com`) to use a specific public domain.
+Open Graph and X cards use compact 1200 × 630 JPEGs at `public/images/portfolio-share-en.jpg` and `public/images/portfolio-share.jpg`. The `/social-preview/en` and `/social-preview/es` routes render the source PNGs from the translations and the blueprint artwork. Export those PNGs as optimized JPEGs at the same dimensions when the design or copy changes. Vercel provides the site URL when system environment variables are enabled. Set `SITE_URL` to the full origin (for example, `https://www.example.com`) to use a specific public domain.

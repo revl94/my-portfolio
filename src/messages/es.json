@@ -1,0 +1,90 @@
+{
+  "Navigation": {
+    "portfolio": "Portafolio",
+    "label": "Navegación principal",
+    "projects": "Proyectos",
+    "experience": "Experiencia",
+    "contact": "Contacto",
+    "language": "Idioma",
+    "skipToContent": "Ir al contenido",
+    "darkMode": "Modo oscuro",
+    "toggleTheme": "Cambiar tema"
+  },
+  "Profile": {
+    "role": "Ingeniero de software full stack",
+    "description": "Desarrollo aplicaciones web para procesos de negocio complejos.",
+    "availability": "Colaboraciones freelance y empleo remoto internacional."
+  },
+  "Home": {
+    "viewProjects": "Ver proyectos",
+    "featuredProjects": "Proyectos destacados",
+    "viewCase": "Ver caso",
+    "viewNamedCase": "Ver caso de {name}",
+    "experience": "Experiencia",
+    "letsTalk": "Hablemos",
+    "emailMe": "Escríbeme",
+    "email": "Correo",
+    "socialLinks": "Redes y correo"
+  },
+  "Project": {
+    "backToProjects": "Volver a proyectos",
+    "overview": "Contexto",
+    "contribution": "Mi aporte",
+    "technologies": "Tecnologías",
+    "conceptPreview": "Vista conceptual"
+  },
+  "Resume": {
+    "title": "Currículum",
+    "download": "Descargar CV",
+    "description": "Currículum de {name}.",
+    "available": "Consulta el CV de {name} en PDF.",
+    "unavailable": "La versión pública del CV aún no está disponible. Puedes pedírmela por correo.",
+    "request": "Solicitar CV",
+    "subject": "Solicitud de CV"
+  },
+  "Errors": {
+    "notFound": "Página no encontrada",
+    "backHome": "Volver al inicio"
+  },
+  "Metadata": {
+    "siteName": "Portafolio de {name}",
+    "imageAlt": "Portafolio de {name}, ingeniero de software full stack, con una ilustración de arquitectura web."
+  },
+  "Projects": {
+    "certavote": {
+      "summary": "Gestión electoral y validación de datos.",
+      "imageAlt": "Ilustración conceptual de un panel de gestión con una tabla de datos.",
+      "overview": "Plataforma de gestión del voto por correo que reúne flujos de registro, generación de documentos y seguimiento electoral.",
+      "contribution": "Lideré el desarrollo frontend y contribuí a la integración con el backend. Trabajé en la validación de datos, la generación dinámica de PDF y los informes para auditoría."
+    },
+    "nemoticket": {
+      "summary": "Flujo de reservas de ferris.",
+      "imageAlt": "Ilustración conceptual de una página de reservas con un ferri y un buscador de rutas.",
+      "overview": "Plataforma de reservas de ferris en Italia. El trabajo se centró en facilitar la búsqueda y la reserva de viajes desde distintos dispositivos.",
+      "contribution": "Implementé interfaces adaptables en Next.js a partir de diseños en Figma y trabajé en los componentes del flujo de reserva, el rendimiento de páginas clave y la experiencia móvil."
+    },
+    "dafcapturepro": {
+      "summary": "Escaneo de documentos desde el navegador.",
+      "imageAlt": "Ilustración conceptual de un visor de documentos con controles de escaneo.",
+      "overview": "Herramienta de captura y visualización de documentos en el navegador, con una librería Angular reutilizable para integrar el SDK de escaneo.",
+      "contribution": "Construí la librería que conecta el SDK con la interfaz y permite aprovechar la misma integración en herramientas internas de captura."
+    }
+  },
+  "Experience": {
+    "compuData": {
+      "role": "Ingeniero de software",
+      "period": "Inicio en 2021",
+      "description": "Desarrollo de aplicaciones empresariales para gestionar información, documentos y flujos de trabajo con Angular y Spring Boot."
+    },
+    "priverGroup": {
+      "role": "Ingeniero de software",
+      "period": "2024–2025",
+      "description": "Desarrollo de sitios con Next.js y coordinación de proyectos web, desde la planificación hasta la entrega."
+    },
+    "gandreViaggi": {
+      "role": "Ingeniero frontend",
+      "period": "2024–2025",
+      "description": "Desarrollo de interfaces y mejora del flujo de reservas de Nemoticket con Next.js."
+    }
+  }
+}

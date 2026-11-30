@@ -1,9 +1,13 @@
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { profile, sections } from "@/content/portfolio";
 import { SocialLinks } from "./social-links";
 
 export function Hero() {
+  const t = useTranslations("Home");
+  const profileCopy = useTranslations("Profile");
+
   return (
     <section
       aria-labelledby="intro-title"
@@ -14,18 +18,18 @@ export function Hero() {
           {profile.name}
         </h1>
         <p className="mt-3 max-w-[35ch] text-[clamp(1.33rem,2.65vw,2.5rem)] leading-tight font-semibold tracking-[-0.035em]">
-          {profile.role}
+          {profileCopy("role")}
         </p>
         <p className="mt-5 max-w-[52ch] text-[clamp(1rem,1.65vw,1.5rem)] leading-snug">
-          {profile.description}
+          {profileCopy("description")}
         </p>
-        <p className="mt-2 text-[clamp(1rem,1.45vw,1.25rem)] leading-snug text-muted">{profile.availability}</p>
+        <p className="mt-2 text-[clamp(1rem,1.45vw,1.25rem)] leading-snug text-muted">{profileCopy("availability")}</p>
         <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 sm:gap-x-8">
           <a href={`#${sections.projects.id}`} className="primary-action min-h-12 px-5 text-base sm:px-6">
-            Ver proyectos <ArrowRight size={20} aria-hidden="true" />
+            {t("viewProjects")} <ArrowRight size={20} aria-hidden="true" />
           </a>
           <a href={`#${sections.contact.id}`} className="inline-link text-base">
-            Hablemos
+            {t("letsTalk")}
           </a>
         </div>
         <div className="mt-5">

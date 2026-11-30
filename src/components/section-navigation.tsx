@@ -1,14 +1,13 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import { useEffect, useRef, useState } from "react";
 import { sections } from "@/content/portfolio";
 
 const sectionLinks = Object.values(sections);
 type SectionId = (typeof sectionLinks)[number]["id"];
 
-export function SectionNavigation() {
+export function SectionNavigation({ label, labels }: { label: string; labels: Record<SectionId, string> }) {
   const isHome = usePathname() === "/";
   const navigationRef = useRef<HTMLElement>(null);
   const selectAnchor = useRef<((id: SectionId) => void) | null>(null);
@@ -97,14 +96,14 @@ export function SectionNavigation() {
   return (
     <nav
       ref={navigationRef}
-      aria-label="Navegación principal"
-      className="col-span-2 order-last flex items-center gap-x-5 overflow-x-auto md:gap-x-8 lg:order-0 lg:overflow-visible"
+      aria-label={label}
+      className="flex min-w-0 items-center gap-x-3 overflow-x-auto sm:gap-x-5 md:gap-x-8 lg:overflow-visible"
     >
-      {sectionLinks.map(({ id, label }) => {
+      {sectionLinks.map(({ id }) => {
         const linkProps = {
           className:
             "inline-flex min-h-11 items-center text-sm font-semibold decoration-2 underline-offset-8 hover:text-accent aria-[current=location]:text-accent aria-[current=location]:underline sm:text-base",
-          children: label,
+          children: labels[id],
         };
 
         return isHome ? (
