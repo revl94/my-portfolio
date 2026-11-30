@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --canvas: #f8f5ef;
+  --surface: #eeeae1;
+  --ink: #17171d;
+  --muted: #535467;
+  --rule: #a2a0aa;
+  --border: #d5d0c6;
+  --accent: #123bd6;
+  --action: #103adf;
+  --action-hover: #102eb5;
+  --on-action: #fff;
+}
+
+[data-theme="dark"] {
+  --canvas: #151720;
+  --surface: #1e2230;
+  --ink: #f4f2ee;
+  --muted: #b8bbcc;
+  --rule: #5f657b;
+  --border: #50566c;
+  --accent: #a5b6ff;
+  --action: #415ee8;
+  --action-hover: #314cca;
+  --on-action: #fff;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-outline: var(--border);
+  --color-accent: var(--accent);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-on-action: var(--on-action);
+  --font-sans: "Manrope Variable", Arial, sans-serif;
+  --font-display: "Instrument Serif", Georgia, serif;
+}
+
+@utility page-shell {
+  width: min(100% - clamp(2rem, 7.2vw, 7rem), 89rem);
+  margin-inline: auto;
+}
+
+@utility editorial-heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.018em;
+  line-height: 0.98;
+}
+
+@utility primary-action {
+  @apply inline-flex min-h-11 items-center justify-center gap-2.5 rounded-[0.25rem] bg-action px-4 py-2.5 text-sm font-bold text-on-action transition-colors hover:bg-action-hover motion-reduce:transition-none;
+}
+
+@utility inline-link {
+  @apply inline-flex min-h-11 items-center gap-1.5 font-bold text-accent underline decoration-1 underline-offset-4 hover:decoration-2;
+}
+
+@utility icon-action {
+  @apply inline-flex size-12 shrink-0 items-center justify-center rounded-full border border-outline text-ink transition-colors hover:border-accent hover:bg-surface hover:text-accent motion-reduce:transition-none;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 1rem;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    color: var(--on-action);
+    background: var(--action);
+  }
+}
