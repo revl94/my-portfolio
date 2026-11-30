@@ -30,4 +30,4 @@ Import the repository into Vercel with the **Next.js** framework preset and Node
 
 ## Social previews
 
-Open Graph and X cards share the image at `/social-preview`. It is generated from the portfolio profile and the blueprint artwork. Vercel provides the site URL when system environment variables are enabled. Set `SITE_URL` to the full origin (for example, `https://www.example.com`) to use a specific public domain.
+Open Graph and X cards use the compact 1200 × 630 JPEG at `public/images/portfolio-share.jpg`. The `/social-preview` route renders the source PNG from the portfolio profile and the blueprint artwork. Export it as an optimized JPEG at the same dimensions whenever the design or profile changes. Vercel provides the site URL when system environment variables are enabled. Set `SITE_URL` to the full origin (for example, `https://www.example.com`) to use a specific public domain.

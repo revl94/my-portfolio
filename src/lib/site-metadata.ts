@@ -10,10 +10,10 @@ export const siteTitle = `${profile.name} | ${profile.role}`;
 export const siteDescription = `${profile.description} ${profile.availability}`;
 
 export const socialPreview = {
-  url: "/social-preview",
+  url: "/images/portfolio-share.jpg",
   width: 1200,
   height: 630,
-  type: "image/png",
+  type: "image/jpeg",
   alt: `Portafolio de ${profile.name}, ingeniero de software full stack, con una ilustración de arquitectura web.`,
 };
 
@@ -25,6 +25,8 @@ type PageMetadata = {
 };
 
 export function getShareMetadata({ title, description, path, type = "website" }: PageMetadata): Metadata {
+  const imageUrl = new URL(socialPreview.url, siteUrl);
+
   return {
     alternates: { canonical: path },
     openGraph: {
@@ -34,13 +36,17 @@ export function getShareMetadata({ title, description, path, type = "website" }:
       locale: "es_VE",
       siteName: `Portafolio de ${profile.name}`,
       url: path,
-      images: [socialPreview],
+      images: [{
+        ...socialPreview,
+        url: imageUrl,
+        secureUrl: imageUrl.protocol === "https:" ? imageUrl : undefined,
+      }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [{ url: socialPreview.url, alt: socialPreview.alt }],
+      images: [{ url: imageUrl, alt: socialPreview.alt }],
     },
   };
 }
