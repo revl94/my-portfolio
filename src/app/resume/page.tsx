@@ -2,10 +2,14 @@ import { Download, Mail } from "lucide-react";
 import type { Metadata } from "next";
 import { profile } from "@/content/portfolio";
 import { getResumeLink } from "@/lib/resume";
+import { getShareMetadata } from "@/lib/site-metadata";
+
+const description = `Currículum de ${profile.name}.`;
 
 export const metadata: Metadata = {
   title: "CV",
-  description: "Currículum de Ramón Vielma.",
+  description,
+  ...getShareMetadata({ title: `CV | ${profile.name}`, description, path: "/resume" }),
 };
 
 export default function ResumePage() {

@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProjectImage } from "@/components/project-image";
-import { projects, sections } from "@/content/portfolio";
+import { profile, projects, sections } from "@/content/portfolio";
+import { getShareMetadata } from "@/lib/site-metadata";
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
@@ -26,7 +27,12 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   return {
     title: project.name,
     description: project.summary,
-    openGraph: { title: project.name, description: project.summary, type: "article" },
+    ...getShareMetadata({
+      title: `${project.name} | ${profile.name}`,
+      description: project.summary,
+      path: `/projects/${project.slug}`,
+      type: "article",
+    }),
   };
 }
 

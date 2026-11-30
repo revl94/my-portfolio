@@ -27,3 +27,7 @@ To enable the download, put an approved public PDF at `public/ramon-vielma-cv.pd
 ## Vercel
 
 Import the repository into Vercel with the **Next.js** framework preset and Node.js **22.x**. Use this directory as the root and keep the default install and build commands. No environment variables are required. Set `RESUME_URL` before deployment if the PDF is hosted elsewhere.
+
+## Social previews
+
+Open Graph and X cards share the image at `/social-preview`. It is generated from the portfolio profile and the blueprint artwork. Vercel provides the site URL when system environment variables are enabled. Set `SITE_URL` to the full origin (for example, `https://www.example.com`) to use a specific public domain.

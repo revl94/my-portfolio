@@ -5,22 +5,17 @@ import "@fontsource-variable/manrope/wght.css";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ThemeProvider } from "@/components/theme-provider";
+import { siteDescription, siteTitle, siteUrl } from "@/lib/site-metadata";
 import { profile } from "@/content/portfolio";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: siteUrl,
   title: {
-    default: `${profile.name} | ${profile.role}`,
+    default: siteTitle,
     template: `%s | ${profile.name}`,
   },
-  description: `${profile.description} ${profile.availability}`,
-  openGraph: {
-    type: "website",
-    locale: "es_VE",
-    siteName: profile.name,
-    title: `${profile.name} | ${profile.role}`,
-    description: profile.description,
-  },
+  description: siteDescription,
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
