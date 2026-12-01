@@ -51,6 +51,16 @@ export const projects = [
     links: [{ href: "https://maps.priver.app/", label: "visitWebsite" }],
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Google Maps API", "REST APIs"],
   },
+  {
+    slug: "valifai",
+    name: "Valifai",
+    image: "/images/valifai-cover.webp",
+    links: [
+      { href: "https://apps.apple.com/us/app/valifai/id6449369521", label: "downloadAppStore", store: "apple" },
+      { href: "https://play.google.com/store/apps/details?id=com.valifai2&hl=es_VE", label: "downloadGooglePlay", store: "googlePlay" },
+    ],
+    technologies: ["React Native", "Expo", "TypeScript", "MobX-State-Tree", "REST APIs"],
+  },
 ] as const;
 
 export const experience = [

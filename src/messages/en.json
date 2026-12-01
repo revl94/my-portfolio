@@ -39,7 +39,9 @@
     "viewDemo": "Try the demo",
     "customerSite": "Customer site",
     "adminPanel": "Admin panel",
-    "visitWebsite": "Visit website"
+    "visitWebsite": "Visit website",
+    "downloadAppStore": "Download on the App Store",
+    "downloadGooglePlay": "Get it on Google Play"
   },
   "Resume": {
     "title": "Résumé",
@@ -91,6 +93,12 @@
       "imageAlt": "A conceptual street map showing a route between two points and a route summary panel.",
       "overview": "Priver Maps showcases APIs that calculate routes and convert between addresses and geographic coordinates. The site explains how those services apply to logistics and transportation. The contact form sends inquiries to a REST endpoint.",
       "contribution": "I built the landing page in Next.js and Tailwind CSS, including sections that explain the services and their use cases. I also integrated the routing API into the map view so users could request routes between two points for different vehicle types."
+    },
+    "valifai": {
+      "summary": "Mobile app for registering people and managing contacts in the field.",
+      "imageAlt": "A phone showing a conceptual document scan beside a list of contact records.",
+      "overview": "Valifai helps teams register people and manage contacts and event participants. Users can photograph an identity document, review the fields extracted by optical character recognition (OCR), and save a registration. With no internet connection, the app holds registrations in a queue for later processing.",
+      "contribution": "I worked on the React Native registration flow, including camera capture and how names extracted by OCR populate the form. I also improved how the app handles pending registrations when connectivity is lost or restored."
     }
   },
   "Education": {

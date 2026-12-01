@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { requireLocale } from "@/i18n/locale";
 import { notFound } from "next/navigation";
 import { ProjectImage } from "@/components/project-image";
+import { StoreIcon } from "@/components/store-icon";
 import { profile, projects, sections } from "@/content/portfolio";
 import { getShareMetadata } from "@/lib/site-metadata";
 
@@ -73,11 +74,25 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <p className="mt-2 text-base leading-relaxed text-muted">{cases(`${slug}.overview`)}</p>
             {"links" in project && (
               <div className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                {project.links.map(({ href, label }) => (
-                  <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="inline-link">
-                    {t(label)} <ArrowUpRight size={17} aria-hidden="true" />
-                  </a>
-                ))}
+                {project.links.map((link) => {
+                  const store = "store" in link ? link.store : undefined;
+
+                  return (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={store
+                        ? "inline-flex min-h-11 items-center gap-2 rounded-sm border border-outline bg-surface px-3 py-2 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent motion-reduce:transition-none"
+                        : "inline-link"}
+                    >
+                      {store && <StoreIcon store={store} />}
+                      {t(link.label)}
+                      <ArrowUpRight size={17} className="shrink-0" aria-hidden="true" />
+                    </a>
+                  );
+                })}
                 {"linkNote" in project && (
                   <p className="text-sm text-muted">{cases(`${project.slug}.${project.linkNote}`)}</p>
                 )}

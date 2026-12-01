@@ -39,7 +39,9 @@
     "viewDemo": "Probar la demo",
     "customerSite": "Sitio de clientes",
     "adminPanel": "Panel administrativo",
-    "visitWebsite": "Visitar sitio web"
+    "visitWebsite": "Visitar sitio web",
+    "downloadAppStore": "Descargar en App Store",
+    "downloadGooglePlay": "Obtener en Google Play"
   },
   "Resume": {
     "title": "Currículum",
@@ -91,6 +93,12 @@
       "imageAlt": "Mapa conceptual con una ruta entre dos puntos y un panel con el resumen del recorrido.",
       "overview": "Priver Maps presenta APIs para calcular rutas y convertir direcciones en coordenadas y viceversa. El sitio explica cómo se aplican esos servicios a la logística y al transporte. El formulario de contacto envía las consultas a un servicio REST.",
       "contribution": "Implementé la landing con Next.js y Tailwind CSS, con secciones que explican los servicios y sus casos de uso. También integré la API de rutas en la vista de mapa para consultar recorridos entre dos puntos según el tipo de vehículo."
+    },
+    "valifai": {
+      "summary": "App móvil para registrar personas y gestionar contactos en campo.",
+      "imageAlt": "Un teléfono muestra un escaneo conceptual de un documento junto a una lista de contactos.",
+      "overview": "Valifai ayuda a los equipos a registrar personas y gestionar contactos y participantes de eventos. La app permite fotografiar un documento de identidad, revisar los campos extraídos por reconocimiento óptico de caracteres (OCR) y guardar el registro. Cuando no hay conexión, los registros quedan pendientes para procesarlos más tarde.",
+      "contribution": "Trabajé en el flujo de registro con React Native, desde la captura con la cámara hasta el uso de los nombres extraídos por OCR en el formulario. También mejoré el manejo de registros pendientes cuando se pierde o se recupera la conexión."
     }
   },
   "Education": {
