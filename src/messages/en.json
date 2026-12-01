@@ -20,6 +20,8 @@
     "featuredProjects": "Featured projects",
     "viewCase": "View case study",
     "viewNamedCase": "View case study: {name}",
+    "previousProject": "Previous project",
+    "nextProject": "Next project",
     "experience": "Experience",
     "letsTalk": "Let's talk",
     "emailMe": "Email me",
@@ -31,7 +33,13 @@
     "overview": "Overview",
     "contribution": "My contribution",
     "technologies": "Technologies",
-    "conceptPreview": "Concept preview"
+    "conceptPreview": "Concept preview",
+    "privateProjectNote": "Private application. The image illustrates the workflow.",
+    "viewFullImage": "View full-size image",
+    "viewDemo": "Try the demo",
+    "customerSite": "Customer site",
+    "adminPanel": "Admin panel",
+    "visitWebsite": "Visit website"
   },
   "Resume": {
     "title": "Résumé",
@@ -52,22 +60,37 @@
   },
   "Projects": {
     "certavote": {
-      "summary": "Election management and data validation.",
-      "imageAlt": "Conceptual illustration of a management dashboard with a data table.",
-      "overview": "A mail-in voting management platform that brings together registration, document generation, and election tracking.",
-      "contribution": "I led frontend development and contributed to backend integration. I worked on data validation, dynamic PDF generation, and audit reporting."
+      "summary": "Mail-in ballot operations for election staff in Texas.",
+      "imageAlt": "Illustration of a mail-in ballot workflow, from envelope intake to review and notice preparation.",
+      "overview": "CertaVote supports the administration of voting by mail. Election staff register applications and incoming ballot envelopes, view scanned documents, and track each case. The ballot board uses a separate interface to review cases and record decisions. A notices module helps staff prepare and generate PDF notifications.",
+      "contribution": "I led frontend development in Angular and contributed to its integration with Java and Spring Boot services. I worked on envelope intake and scanning, ballot board review workflows, PDF generation, and reporting.",
+      "dashboardAlt": "CertaVote dashboard with six cards summarizing applications, returned envelopes, and processing errors using fictional counts.",
+      "dashboardCaption": "CertaVote dashboard · Screenshot adapted with fictional data."
     },
     "nemoticket": {
-      "summary": "Ferry booking flow.",
-      "imageAlt": "Conceptual illustration of a ferry booking page with a ferry and a route finder.",
-      "overview": "A ferry booking platform in Italy. The work focused on making it easier to search and book trips across devices.",
-      "contribution": "I built responsive interfaces in Next.js from Figma designs and worked on the booking flow, performance on key pages, and the mobile experience."
+      "summary": "Online ferry ticket booking for travelers in Italy.",
+      "imageAlt": "A ferry off the Italian coast beside a conceptual search form for routes, dates, passengers, and vehicles.",
+      "overview": "Travelers can search for one-way or round-trip sailings, compare departure times and fares, and choose seats or cabins. NemoTicket is part of a platform where several booking sites and a back-office app use a shared NestJS API backed by PostgreSQL and Prisma.",
+      "contribution": "I built responsive, accessible interfaces in Next.js from Figma designs and integrated booking screens with the NestJS API to display search results and trip options. I also worked on page load times, mobile usability, and SEO.",
+      "demoNote": "Bookings and payments are simulated."
     },
     "dafcapturepro": {
       "summary": "Document scanning in the browser.",
       "imageAlt": "Conceptual illustration of a document viewer with scanning controls.",
       "overview": "A tool for capturing and viewing documents in the browser, with a reusable Angular library integrating the scanning SDK.",
       "contribution": "I built the library that connects the SDK to the user interface so the same integration could be reused across internal capture tools."
+    },
+    "witper": {
+      "summary": "Find and hire professionals for construction, maintenance, and repairs.",
+      "imageAlt": "A repair professional working on a cabinet beside a conceptual home services search panel.",
+      "overview": "Witper helps households and businesses find local professionals for jobs such as plumbing, electrical work, and general repairs. Customers can browse service categories, check price guides, and submit a request. A separate admin panel lets staff manage the service catalog and track requests.",
+      "contribution": "I improved search, request forms, and price guides on the customer site. I also worked on service ratings and connected the admin panel to the NestJS API so staff could email customers for feedback after a job was completed."
+    },
+    "priver-maps": {
+      "summary": "Landing page for mapping APIs and route visualization.",
+      "imageAlt": "A conceptual street map showing a route between two points and a route summary panel.",
+      "overview": "Priver Maps showcases APIs that calculate routes and convert between addresses and geographic coordinates. The site explains how those services apply to logistics and transportation. The contact form sends inquiries to a REST endpoint.",
+      "contribution": "I built the landing page in Next.js and Tailwind CSS, including sections that explain the services and their use cases. I also integrated the routing API into the map view so users could request routes between two points for different vehicle types."
     }
   },
   "Education": {
@@ -90,7 +113,7 @@
     "gandreViaggi": {
       "role": "Frontend engineer",
       "period": "2024–2025",
-      "description": "Built interfaces and improved the Nemoticket booking flow with Next.js."
+      "description": "Built Next.js interfaces for NemoTicket and integrated its booking flow with the NestJS API."
     }
   }
 }

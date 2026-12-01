@@ -14,21 +14,42 @@ export const sections = {
 export const projects = [
   {
     slug: "certavote",
-    name: "Certavote",
+    name: "CertaVote",
     image: "/images/certavote.webp",
-    technologies: ["Angular", "Java", "Spring Boot", ".NET", "MySQL"],
+    dashboard: { src: "/images/certavote-dashboard.webp", width: 1600, height: 683 },
+    access: "private",
+    technologies: ["Angular", "TypeScript", "Java", "Spring Boot", "MySQL"],
   },
   {
     slug: "nemoticket",
-    name: "Nemoticket",
-    image: "/images/nemoticket.webp",
-    technologies: ["Next.js", "React", "Figma"],
+    name: "NemoTicket",
+    image: "/images/nemoticket-cover.webp",
+    links: [{ href: "https://nemoticket-demo-revl94.netlify.app/en", label: "viewDemo" }],
+    linkNote: "demoNote",
+    technologies: ["Next.js", "React", "NestJS", "Prisma", "PostgreSQL", "Figma"],
   },
   {
     slug: "dafcapturepro",
     name: "DAFCapturePro",
     image: "/images/dafcapturepro.webp",
     technologies: ["Angular", "Java", "Spring Boot", "Image Component SDK"],
+  },
+  {
+    slug: "witper",
+    name: "Witper",
+    image: "/images/witper-cover.webp",
+    links: [
+      { href: "https://dev.witper.com/", label: "customerSite" },
+      { href: "https://dev.admin.witper.com/login", label: "adminPanel" },
+    ],
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "NestJS", "TypeORM", "PostgreSQL"],
+  },
+  {
+    slug: "priver-maps",
+    name: "Priver Maps",
+    image: "/images/priver-maps-cover.webp",
+    links: [{ href: "https://maps.priver.app/", label: "visitWebsite" }],
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Google Maps API", "REST APIs"],
   },
 ] as const;
 

@@ -20,6 +20,8 @@
     "featuredProjects": "Proyectos destacados",
     "viewCase": "Ver caso",
     "viewNamedCase": "Ver caso de {name}",
+    "previousProject": "Proyecto anterior",
+    "nextProject": "Proyecto siguiente",
     "experience": "Experiencia",
     "letsTalk": "Hablemos",
     "emailMe": "Escríbeme",
@@ -31,7 +33,13 @@
     "overview": "Contexto",
     "contribution": "Mi aporte",
     "technologies": "Tecnologías",
-    "conceptPreview": "Vista conceptual"
+    "conceptPreview": "Vista conceptual",
+    "privateProjectNote": "Aplicación de acceso privado. La imagen ilustra el flujo de trabajo.",
+    "viewFullImage": "Ver imagen completa",
+    "viewDemo": "Probar la demo",
+    "customerSite": "Sitio de clientes",
+    "adminPanel": "Panel administrativo",
+    "visitWebsite": "Visitar sitio web"
   },
   "Resume": {
     "title": "Currículum",
@@ -52,22 +60,37 @@
   },
   "Projects": {
     "certavote": {
-      "summary": "Gestión electoral y validación de datos.",
-      "imageAlt": "Ilustración conceptual de un panel de gestión con una tabla de datos.",
-      "overview": "Plataforma de gestión del voto por correo que reúne flujos de registro, generación de documentos y seguimiento electoral.",
-      "contribution": "Lideré el desarrollo frontend y contribuí a la integración con el backend. Trabajé en la validación de datos, la generación dinámica de PDF y los informes para auditoría."
+      "summary": "Gestión del voto por correo para equipos electorales de Texas.",
+      "imageAlt": "Ilustración del flujo del voto por correo, desde el registro de sobres hasta la revisión y la preparación de avisos.",
+      "overview": "CertaVote apoya la gestión administrativa del voto por correo. El personal electoral registra solicitudes y sobres recibidos, consulta documentos digitalizados y da seguimiento a cada expediente. La junta electoral usa una interfaz propia para revisar los casos y registrar decisiones. Un módulo de avisos permite preparar y generar notificaciones en PDF.",
+      "contribution": "Lideré el desarrollo frontend en Angular y contribuí a su integración con servicios en Java y Spring Boot. Trabajé en el registro y escaneo de sobres, los flujos de revisión de la junta electoral, la generación de PDF y los reportes.",
+      "dashboardAlt": "Panel de CertaVote con seis tarjetas de solicitudes, sobres recibidos e incidencias de procesamiento con cifras ficticias.",
+      "dashboardCaption": "Panel de CertaVote · Captura adaptada con datos ficticios."
     },
     "nemoticket": {
-      "summary": "Flujo de reservas de ferris.",
-      "imageAlt": "Ilustración conceptual de una página de reservas con un ferri y un buscador de rutas.",
-      "overview": "Plataforma de reservas de ferris en Italia. El trabajo se centró en facilitar la búsqueda y la reserva de viajes desde distintos dispositivos.",
-      "contribution": "Implementé interfaces adaptables en Next.js a partir de diseños en Figma y trabajé en los componentes del flujo de reserva, el rendimiento de páginas clave y la experiencia móvil."
+      "summary": "Reserva en línea de pasajes de ferri en Italia.",
+      "imageAlt": "Un ferri frente a la costa italiana junto a un buscador conceptual de rutas, fechas, pasajeros y vehículos.",
+      "overview": "Los viajeros pueden buscar trayectos de ida o de ida y vuelta, comparar horarios y tarifas, y elegir asientos o camarotes. NemoTicket forma parte de una plataforma donde varios sitios de reservas y un panel administrativo usan una API compartida de NestJS con PostgreSQL y Prisma.",
+      "contribution": "Implementé interfaces accesibles y adaptables en Next.js a partir de diseños en Figma. Integré pantallas del flujo de reserva con la API de NestJS para mostrar resultados de búsqueda y opciones de viaje. También trabajé en los tiempos de carga, la experiencia móvil y el SEO.",
+      "demoNote": "Las reservas y los pagos son simulados."
     },
     "dafcapturepro": {
       "summary": "Escaneo de documentos desde el navegador.",
       "imageAlt": "Ilustración conceptual de un visor de documentos con controles de escaneo.",
       "overview": "Herramienta de captura y visualización de documentos en el navegador, con una librería Angular reutilizable para integrar el SDK de escaneo.",
       "contribution": "Construí la librería que conecta el SDK con la interfaz y permite aprovechar la misma integración en herramientas internas de captura."
+    },
+    "witper": {
+      "summary": "Plataforma para encontrar y contratar profesionales de construcción, mantenimiento y reparaciones.",
+      "imageAlt": "Un profesional repara un mueble junto a una vista conceptual de un buscador de servicios para el hogar.",
+      "overview": "Witper conecta a hogares y comercios con profesionales para trabajos de plomería, electricidad y reparaciones generales. Los clientes pueden explorar el catálogo, consultar guías de precios y enviar una solicitud. Desde un panel administrativo, el equipo gestiona los servicios y da seguimiento a las solicitudes.",
+      "contribution": "Mejoré el buscador, los formularios de solicitud y las guías de precios del sitio para clientes. También trabajé en las valoraciones de servicios e integré el panel administrativo con la API de NestJS para pedir una valoración por correo al completar un trabajo."
+    },
+    "priver-maps": {
+      "summary": "Landing de APIs geográficas con visualización de rutas.",
+      "imageAlt": "Mapa conceptual con una ruta entre dos puntos y un panel con el resumen del recorrido.",
+      "overview": "Priver Maps presenta APIs para calcular rutas y convertir direcciones en coordenadas y viceversa. El sitio explica cómo se aplican esos servicios a la logística y al transporte. El formulario de contacto envía las consultas a un servicio REST.",
+      "contribution": "Implementé la landing con Next.js y Tailwind CSS, con secciones que explican los servicios y sus casos de uso. También integré la API de rutas en la vista de mapa para consultar recorridos entre dos puntos según el tipo de vehículo."
     }
   },
   "Education": {
@@ -90,7 +113,7 @@
     "gandreViaggi": {
       "role": "Ingeniero frontend",
       "period": "2024–2025",
-      "description": "Desarrollo de interfaces y mejora del flujo de reservas de Nemoticket con Next.js."
+      "description": "Desarrollé interfaces de NemoTicket en Next.js e integré el flujo de reservas con la API de NestJS."
     }
   }
 }

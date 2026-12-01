@@ -1,5 +1,6 @@
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { requireLocale } from "@/i18n/locale";
@@ -48,6 +49,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const t = await getTranslations("Project");
   const cases = await getTranslations("Projects");
   const { slug } = project;
+  const isPrivate = "access" in project && project.access === "private";
 
   return (
     <article className="mx-auto max-w-5xl py-8 sm:py-11">
@@ -58,12 +60,43 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <h1 className="editorial-heading text-[clamp(3.2rem,9vw,6rem)] wrap-break-word">{project.name}</h1>
         <p className="mt-3 text-lg text-muted sm:text-xl">{cases(`${slug}.summary`)}</p>
       </header>
-      <ProjectImage image={{ src: project.image, alt: cases(`${slug}.imageAlt`) }} sizes="(min-width: 1120px) 1024px, 92vw" preload />
+      <figure>
+        <ProjectImage image={{ src: project.image, alt: cases(`${slug}.imageAlt`) }} sizes="(min-width: 1120px) 1024px, 92vw" preload />
+        {isPrivate && (
+          <figcaption className="mt-2 text-sm text-muted">{t("privateProjectNote")}</figcaption>
+        )}
+      </figure>
       <div className="mt-8 grid gap-7 border-t border-rule pt-7 md:grid-cols-[1fr_minmax(12rem,0.36fr)] md:gap-10">
         <div className="space-y-6">
           <section aria-labelledby="overview-title">
             <h2 id="overview-title" className="editorial-heading text-4xl">{t("overview")}</h2>
             <p className="mt-2 text-base leading-relaxed text-muted">{cases(`${slug}.overview`)}</p>
+            {"links" in project && (
+              <div className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                {project.links.map(({ href, label }) => (
+                  <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="inline-link">
+                    {t(label)} <ArrowUpRight size={17} aria-hidden="true" />
+                  </a>
+                ))}
+                {"linkNote" in project && (
+                  <p className="text-sm text-muted">{cases(`${project.slug}.${project.linkNote}`)}</p>
+                )}
+              </div>
+            )}
+            {"dashboard" in project && (
+              <figure className="mt-5">
+                <Image
+                  {...project.dashboard}
+                  alt={cases(`${project.slug}.dashboardAlt`)}
+                  sizes="(min-width: 1120px) 740px, (min-width: 768px) 68vw, 92vw"
+                  className="h-auto w-full rounded-sm border border-outline"
+                />
+                <figcaption className="mt-2 flex flex-wrap items-baseline justify-between gap-x-4 text-sm text-muted">
+                  <span>{cases(`${project.slug}.dashboardCaption`)}</span>
+                  <a href={project.dashboard.src} className="inline-link">{t("viewFullImage")}</a>
+                </figcaption>
+              </figure>
+            )}
           </section>
           <section aria-labelledby="contribution-title">
             <h2 id="contribution-title" className="editorial-heading text-4xl">{t("contribution")}</h2>
