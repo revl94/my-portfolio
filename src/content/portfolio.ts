@@ -39,8 +39,9 @@ export const projects = [
     name: "Witper",
     image: "/images/witper-cover.webp",
     links: [
-      { href: "https://dev.witper.com/", label: "customerSite" },
-      { href: "https://dev.admin.witper.com/login", label: "adminPanel" },
+      { href: "https://witper.com/", label: "customerSite" },
+      { href: "https://admin.witper.com/login", label: "adminPanel" },
+      { href: "https://www.facebook.com/somoswitpers/", label: "facebook" },
     ],
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "NestJS", "TypeORM", "PostgreSQL"],
   },
