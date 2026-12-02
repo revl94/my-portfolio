@@ -42,7 +42,8 @@
     "facebook": "Facebook",
     "visitWebsite": "Visitar sitio web",
     "downloadAppStore": "Descargar en App Store",
-    "downloadGooglePlay": "Obtener en Google Play"
+    "downloadGooglePlay": "Obtener en Google Play",
+    "viewSource": "Ver código"
   },
   "Resume": {
     "title": "Currículum",
@@ -100,6 +101,12 @@
       "imageAlt": "Un teléfono muestra un escaneo conceptual de un documento junto a una lista de contactos.",
       "overview": "Valifai ayuda a los equipos a registrar personas y gestionar contactos y participantes de eventos. La app permite fotografiar un documento de identidad, revisar los campos extraídos por reconocimiento óptico de caracteres (OCR) y guardar el registro. Cuando no hay conexión, los registros quedan pendientes para procesarlos más tarde.",
       "contribution": "Trabajé en el flujo de registro con React Native, desde la captura con la cámara hasta el uso de los nombres extraídos por OCR en el formulario. También mejoré el manejo de registros pendientes cuando se pierde o se recupera la conexión."
+    },
+    "ngx-tus-uploader": {
+      "summary": "Librería Angular para cargas de archivos reanudables con tus.",
+      "imageAlt": "Un archivo se transfiere por segmentos hacia un panel conceptual que muestra el progreso de la carga.",
+      "overview": "La librería integra tus-js-client en un servicio y un componente reutilizables de Angular. Envía los archivos por partes, muestra el progreso y reintenta la carga tras fallos recuperables de conexión. En la demo de GitHub Pages, cada usuario puede indicar su propio endpoint tus y un token Bearer opcional.",
+      "contribution": "Desarrollé el servicio y el componente de carga en Angular, incluida la selección de archivos, la visualización del progreso y el manejo de errores. También construí la interfaz de la demo y configuré su despliegue en GitHub Pages."
     }
   },
   "Education": {

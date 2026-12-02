@@ -42,7 +42,8 @@
     "facebook": "Facebook",
     "visitWebsite": "Visit website",
     "downloadAppStore": "Download on the App Store",
-    "downloadGooglePlay": "Get it on Google Play"
+    "downloadGooglePlay": "Get it on Google Play",
+    "viewSource": "View source"
   },
   "Resume": {
     "title": "Résumé",
@@ -100,6 +101,12 @@
       "imageAlt": "A phone showing a conceptual document scan beside a list of contact records.",
       "overview": "Valifai helps teams register people and manage contacts and event participants. Users can photograph an identity document, review the fields extracted by optical character recognition (OCR), and save a registration. With no internet connection, the app holds registrations in a queue for later processing.",
       "contribution": "I worked on the React Native registration flow, including camera capture and how names extracted by OCR populate the form. I also improved how the app handles pending registrations when connectivity is lost or restored."
+    },
+    "ngx-tus-uploader": {
+      "summary": "Angular library for resumable file uploads with tus.",
+      "imageAlt": "A file travels in segments toward a conceptual panel that shows upload progress.",
+      "overview": "The library integrates tus-js-client into a reusable Angular service and component. It uploads files in chunks, reports progress, and retries recoverable connection errors. In the GitHub Pages demo, users can enter their own tus endpoint and an optional Bearer token.",
+      "contribution": "I developed the Angular service and the file upload component, including file selection, progress feedback, and error handling. I also built the demo interface and configured its deployment to GitHub Pages."
     }
   },
   "Education": {

@@ -62,6 +62,16 @@ export const projects = [
     ],
     technologies: ["React Native", "Expo", "TypeScript", "MobX-State-Tree", "REST APIs"],
   },
+  {
+    slug: "ngx-tus-uploader",
+    name: "ngx-tus-uploader",
+    image: "/images/ngx-tus-uploader-cover.webp",
+    links: [
+      { href: "https://revl94.github.io/ngx-tus-uploader/", label: "viewDemo" },
+      { href: "https://github.com/revl94/ngx-tus-uploader", label: "viewSource" },
+    ],
+    technologies: ["Angular", "TypeScript", "tus-js-client", "GitHub Pages"],
+  },
 ] as const;
 
 export const experience = [
